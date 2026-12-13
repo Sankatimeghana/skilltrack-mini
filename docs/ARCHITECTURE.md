@@ -1,183 +1,113 @@
-# SkillTrack Mini — Architecture
+# SkillTrack Mini — Project Status
 
-_Last updated: 2026-12-13 — Version 1.0.0 (Step 3 complete, not yet deployed)_
+_Last updated: 2026-12-13_
 
-## 1. Overview
+## Current version
+- Version: **1.0.0 — RELEASED and DEPLOYED** 🎉
+- Current major step: **Version 1, Step 4 — COMPLETE (Version 1 complete)**
+- Next major step: **Version 2, Step 1 — Git branching and React migration**
+  (starts only after Version 1 is confirmed deployed and tested)
 
-SkillTrack Mini Version 1 is a **frontend-only** web application:
-plain HTML, CSS and JavaScript running entirely in the user's browser.
-There is **no backend server and no database**. All data is stored in the
-browser's **localStorage**.
+## Project location and links
+- Local folder: `D:\meghana\skilltrack-mini`
+- Run locally: VS Code → `index.html` → **Go Live** → `http://127.0.0.1:5500/index.html`
+- Production: https://skilltrack-mini.vercel.app
+- Repository: https://github.com/YOUR-USERNAME/skilltrack-mini
+- Release: https://github.com/YOUR-USERNAME/skilltrack-mini/releases/tag/v1.0.0
 
-| Layer | Version 1 | Version 2 (planned) |
-|---|---|---|
-| Frontend | HTML, CSS, JavaScript | React + Vite |
-| Backend | none | Node.js + Express (REST API) |
-| Database | browser localStorage | MongoDB Atlas (via Mongoose) |
-| Hosting | Vercel (static files) — Step 4 | Vercel (frontend) + Render (backend) |
+## Roadmap progress
+### Version 1.0.0 — Personal Learning Tracker ✅
+- [x] Step 1: Project setup and basic website
+- [x] Step 2: Interactive learning tracker (JavaScript)
+- [x] Step 3: Manual timetable and local storage
+- [x] Step 4: First public deployment (Git, GitHub, Vercel, v1.0.0)
 
-## 2. Local development
+### Version 2.0.0 — Smart Full-Stack Learning Tracker
+- [ ] Step 1: Git branching and React migration
+- [ ] Step 2: Automatic timetable generation
+- [ ] Step 3: Backend, authentication and cloud database
+- [ ] Step 4: Safe production deployment and rollback
 
-```mermaid
-flowchart LR
-  subgraph Laptop["Windows laptop"]
-    VSCode["VS Code<br/>edits the files"] --> Files["D:/meghana/skilltrack-mini<br/>index.html, css/, js/"]
-    Files --> LiveServer["Live Server<br/>http://127.0.0.1:5500"]
-    LiveServer --> Browser["Browser<br/>runs HTML, CSS, JS"]
-    Browser <--> LS[("localStorage<br/>origin: 127.0.0.1:5500")]
-  end
-```
+## Step 4 substeps completed (6 of 6)
+- [x] 1. Deployment and Git concepts; `git init`; `.gitignore`; `README.md`; first commits
+- [x] 2. Empty public GitHub repository; `git remote add origin`; `git push -u origin main` (browser sign-in via GCM)
+- [x] 3. Vercel Hobby account via GitHub; imported with preset Other; first deployment; automatic redeploy on push
+- [x] 4. Production regression, phone, Edge, Incognito tests; origin rule; data moved via backup/restore; redeploy keeps data; shared
+- [x] 5. `CHANGELOG.md`; annotated tag `v1.0.0` pushed; GitHub Release published
+- [x] 6. `docs/DEPLOYMENT.md`; ARCHITECTURE updated; CHANGELOG [Unreleased]; this status update
 
-## 3. Files and how they connect
+## Environment
+- OS: Windows; Editor: VS Code (PowerShell terminal); Browsers: Chrome, Edge (+ phone: ✏️ device/browser)
+- Git: name = Meghana; editor = `code --wait`; default branch = `main`
+- ✏️ Git email: (GitHub noreply address / personal email)
+- GitHub username: ✏️ YOUR-USERNAME
+- VS Code extensions: Live Server; optional Markdown Preview Mermaid Support
+- Hosting: Vercel Hobby (free, non-commercial personal use)
 
-```mermaid
-flowchart TD
-  HTML["index.html<br/>page structure"] -->|link| CSS["css/style.css<br/>appearance, responsive layout"]
-  HTML -->|script 1| ST["js/storage.js<br/>data rules, load/save,<br/>migrations, backups"]
-  HTML -->|script 2| APP["js/app.js<br/>validation, logic,<br/>rendering, events"]
-  APP -->|calls| ST
-  ST <-->|getItem / setItem| LS[("localStorage")]
-```
+## Git status
+- Repository: `origin` → https://github.com/YOUR-USERNAME/skilltrack-mini.git
+- Current branch: **`main`** (tracks `origin/main`); working tree clean after the Step 4.6 commit
+- Tags: **`v1.0.0`** (on the "Add CHANGELOG for v1.0.0" commit)
+- Branch plan: `main` = stable production; `feature/version-2` = Version 2 development (not created yet)
 
-| File | Responsibility |
+## Deployment status
+- Production: https://skilltrack-mini.vercel.app, **live**, auto-deploys from `main`
+- Vercel settings: preset Other, root `./`, no build command, default output, no environment variables
+- Last production verification: 2026-12-13 (see `docs/DEPLOYMENT.md` section 9)
+- Staging / preview: none yet (Version 2)
+
+## Project files
+| File | Purpose |
 |---|---|
-| `index.html` | Structure of every section; loads CSS, then storage.js, then app.js |
-| `css/style.css` | Mobile-first responsive styling (breakpoints 600px and 900px) |
-| `js/storage.js` | Data format rules, `loadAppData`, `saveAppData`, migrations, record checks, backup files |
-| `js/app.js` | Validation, add/edit/delete logic, progress maths, scheduling helpers, rendering, event handling |
+| `index.html`, `css/style.css`, `js/storage.js`, `js/app.js` | The application |
+| `README.md` | Project front page (live link, features, how to run) |
+| `CHANGELOG.md` | Version history (1.0.0 + Unreleased) |
+| `.gitignore` | Files Git must never track |
+| `docs/ARCHITECTURE.md` | Diagrams, data model, design decisions, limitations |
+| `docs/DEPLOYMENT.md` | Deployment guide and production checks |
+| `docs/TEST_CHECKLIST.md` | Manual regression tests (A–J) |
+| `docs/PROJECT_STATUS.md` | This progress record |
 
-`storage.js` must load first: `app.js` calls `loadAppData()` on its first line
-and uses the shared rules (`DAYS_OF_WEEK`, `TIME_PATTERN`, ...).
+## Technologies learned
+### Steps 1–3 (summary)
+- HTML5, CSS3 (Flexbox, Grid, media queries), DevTools
+- JavaScript: data types, arrays, objects, functions, loops, DOM, events, delegation,
+  find / filter / reduce / sort, Set, spread, destructuring, async / await
+- localStorage, JSON, origins, try / catch, schema migrations, data sanitising, backups
+- Date and time maths, overlap detection, timers, testable functions
 
-## 4. How a user action flows through the app
+### Step 4
+- Deployment, hosting, servers, domains and URLs, HTTPS, CDN, production vs development
+- Git: repository, working directory / staging / commit, `init`, `status`, `add`, `diff`,
+  `commit`, `log`, `restore`, `remote`, `push`, `-u` upstream, branches, `main`
+- `.gitignore` patterns; README and Markdown
+- GitHub: public repositories, Git Credential Manager (browser sign-in), email privacy
+- Vercel: Hobby plan terms, GitHub App least privilege, framework preset, root/output
+  directories, build logs, deployments list, production domain vs deployment URLs,
+  automatic deployments, redeploy
+- Production testing: smoke vs regression, real devices, browser isolation
+- Semantic versioning, annotated tags, `git push origin <tag>`, GitHub Releases,
+  Keep a Changelog, runbooks / deployment documentation, `git revert` (concept)
 
-```mermaid
-sequenceDiagram
-  actor User
-  participant UI as Page (DOM)
-  participant App as app.js
-  participant Store as storage.js
-  participant LS as localStorage
-  User->>UI: click / type / submit
-  UI->>App: event (submit, click, change, input)
-  App->>App: validate input
-  App->>App: change appData
-  App->>Store: saveAppData(appData)
-  Store->>LS: setItem("skilltrack-mini:data", JSON)
-  App->>UI: render() redraws everything from appData
-```
-
-**Rules**
-- `appData` is the **single source of truth**. The screen is only a picture of it.
-- App-data change → `commitChanges()` (save + render).
-- UI-state change (edit mode, Today view) → `render()` only. UI state is never saved.
-- Event delegation: one listener on `#skill-list` and one on `#timetable-body`
-  handle elements that are re-created on every render.
-- User text is always inserted with `textContent` (never `innerHTML`) → XSS-safe.
-
-## 5. Loading data safely
-
-```mermaid
-flowchart TD
-  A["Page opens"] --> B{"localStorage<br/>available?"}
-  B -- No --> U["Empty data +<br/>'unavailable' warning"]
-  B -- Yes --> C{"Saved data<br/>exists?"}
-  C -- No --> E["Empty data<br/>(first visit)"]
-  C -- Yes --> D{"Valid JSON and<br/>SkillTrack shape?"}
-  D -- No --> X["Back up raw text, start empty,<br/>'corrupted' warning"]
-  D -- Yes --> M{"schemaVersion newer<br/>than this app?"}
-  M -- Yes --> N["Back up raw text, start empty,<br/>'newer-version' warning"]
-  M -- No --> G["Run migrations, then<br/>check every record"]
-  G --> H{"Any damaged<br/>records?"}
-  H -- No --> OK["Load data"]
-  H -- Yes --> R["Back up original, save cleaned data,<br/>'repaired' warning"]
-```
-
-Data-safety principles (Rule 7):
-1. Never overwrite data that could not be read — **back it up first**.
-2. Skip only the damaged records, keep everything else.
-3. Never let an older app version overwrite data from a newer version.
-4. Restore makes a **safety copy** of current data first; if that fails, nothing is replaced.
-
-## 6. Data model (schemaVersion 1)
-
-Stored as JSON under the localStorage key `skilltrack-mini:data`.
-
-```js
-appData = {
-  schemaVersion: 1,
-  skills: [
-    {
-      id: "skill-<uuid>",
-      name: "Python & DSA",
-      isCustom: false,
-      createdAt: "2026-12-13T08:00:00.000Z",
-      topics: [
-        { id: "topic-<uuid>", title: "Arrays", completed: true, createdAt: "…" }
-      ]
-    }
-  ],
-  sessions: [
-    {
-      id: "session-<uuid>",
-      skillId: "skill-<uuid>",      // reference → skills[].id (one skill, many sessions)
-      day: "Tuesday",                // weekly slot, Monday–Sunday
-      startTime: "18:00",            // "HH:MM", 24-hour
-      durationMinutes: 60,           // 15–480, multiples of 15, must end by midnight
-      deadline: "2026-12-28",        // "YYYY-MM-DD" (repeat until) or null
-      completed: false,              // reset weekly with "Start a new week"
-      createdAt: "…"
-    }
-  ]
-}
-```
-
-### Design decisions
-| Decision | Reason |
+## Errors encountered and solutions
+| Problem | Solution |
 |---|---|
-| Unique ids on every record | Rename-safe references; duplicate-free import into MongoDB in Version 2 |
-| Sessions reference `skillId`, not the name | Renaming a skill never breaks sessions |
-| Cascade delete (skill → topics + sessions) | No orphan sessions; the confirmation shows the counts |
-| Dates as strings (ISO / "YYYY-MM-DD") | JSON-safe; string comparison works; no UTC-shift bugs |
-| "Today" computed from **local** date parts | `toISOString()` is UTC → the wrong day in India before 5:30 AM |
-| Progress = completed topics ÷ all topics, rounded **down** | Honest overall %, and 100% only when truly finished |
-| `schemaVersion` + `MIGRATIONS` | Old data upgrades automatically when the format changes |
-| One key holds all data | Skills, topics and sessions are always saved together, consistently |
+| Git already installed; editor option skipped | `git config --global core.editor "code --wait"` |
+| Wanted the project on the D: drive | Created `D:\meghana\skilltrack-mini` |
+| Looked for the Console in VS Code | The Console is in the browser (Ctrl + Shift + J) |
+| Chrome blocked pasting into the Console | Paste first, then type `allow pasting` right after the warning |
+| Confused "deadline" with "session date" | Deadline = "repeat until"; label renamed; validation added |
+| Duration / deadline fields misaligned | `align-items: start` + `grid-column: 1 / -1` |
+| A mistake during Step 4.1 | ✏️ (describe what happened and how it was fixed, or "resolved") |
+| Unsure whether a README update changes the live URL | Same production domain; README isn't part of the app page; every commit to main still deploys |
+| Unsure how to run the regression checklist on production | Do → check → mark each test on the live URL; quick 16-test version available |
 
-## 7. Backup files
+## Known limitations of Version 1
+- Data only in one browser on one device; backup/restore moves it manually.
+- Weekly session completion is reset manually ("Start a new week").
+- No staging environment; every push to `main` goes straight to production.
 
-**Download backup** creates `skilltrack-backup-YYYY-MM-DD.json`:
-
-```json
-{
-  "app": "SkillTrack Mini",
-  "exportedAt": "2026-12-13T10:00:00.000Z",
-  "schemaVersion": 1,
-  "data": { "schemaVersion": 1, "skills": [], "sessions": [] }
-}
-```
-
-**Restore** reads the file (`async` / `await`), runs the same checks as loading,
-asks for confirmation, saves a `backup:before-restore` copy, then replaces the data.
-
-Backup keys inside localStorage: `skilltrack-mini:data:backup:<reason>:<timestamp>`
-(reasons: `corrupted`, `newer-version`, `repaired`, `before-restore`).
-Identical backups are not duplicated.
-
-## 8. localStorage limitations
-
-| Limitation | Effect in Version 1 | Solved by |
-|---|---|---|
-| One browser on one device | No sync between laptop and phone | Version 2: accounts + MongoDB Atlas |
-| Separate storage per **origin** (protocol + host + port) | `127.0.0.1:5500`, `localhost:5500` and the deployed URL each have their own data | Backup → restore moves data; Version 2 cloud |
-| Cleared by "Clear browsing data" / private windows | Data loss unless a backup file exists | Version 2 cloud |
-| About 5 MB per origin, strings only | Fine for SkillTrack's small text data | — |
-| Readable by anyone using that browser | Never store passwords or secrets | Version 2 authentication |
-| Older app versions can't read newer formats | Detected, backed up, never overwritten | Migrations in Version 2 |
-
-## 9. Planned changes for Version 2 (summary)
-- Rebuild the frontend in React (components, state, hooks) on a `feature/version-2` branch.
-- Automatic, rule-based timetable generation (greedy, priority and deadline aware).
-- Express REST API + MongoDB Atlas; user accounts with hashed passwords.
-- Import Version 1 localStorage data into the cloud after sign-in and approval,
-  matching by `id` to avoid duplicates; local data kept until the import succeeds.
+## Exact next step
+**Version 2.0.0 — Step 1, Substep 1:** why developers use separate branches; feature branches,
+pull requests, preview deployments, staging vs production; verify v1.0.0 in production and
+on GitHub; create and switch to the branch `feature/version-2`.
