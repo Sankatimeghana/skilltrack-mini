@@ -1,0 +1,34 @@
+# =========================================================
+# SkillTrack Mini: files Git must NEVER track
+# Lines starting with # are comments.
+# =========================================================
+
+# ---- Operating system junk ----
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- Editor settings (personal to each developer) ----
+.vscode/
+
+# ---- Secrets: environment files (used from Version 2) ----
+# Real passwords and keys go in .env files, which must NEVER be committed.
+.env
+.env.*
+# ...but the example file with placeholder values IS committed:
+!.env.example
+
+# ---- Installed packages and build output (Version 2) ----
+node_modules/
+dist/
+build/
+
+# ---- Logs ----
+*.log
+npm-debug.log*
+
+# ---- Personal SkillTrack backup files (may contain your study data) ----
+skilltrack-backup-*.json
+
+# ---- Vercel's local settings folder (created later by some tools) ----
+.vercel/
